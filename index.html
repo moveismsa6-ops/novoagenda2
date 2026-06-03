@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Agenda do Oberdan - Fevereiro 11</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', Arial, sans-serif;
+    background: #071a45;
+    color: #fff;
+    padding-bottom: 30px;
+  }
+
+  header {
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #0a2c73, #041a3d);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+  }
+
+  header p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    padding: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .menu {
+    background: #103b8c;
+    padding: 14px 8px;
+    border-radius: 28px;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    backdrop-filter: blur(2px);
+  }
+
+  .menu:hover {
+    background: #1e4ea8;
+    transform: scale(0.97);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  .card {
+    background: #0f2d6b;
+    margin: 16px auto;
+    padding: 18px;
+    border-radius: 24px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    backdrop-filter: blur(2px);
+    transition: 0.2s;
+    max-width: 900px;
+    width: calc(100% - 32px);
+  }
+
+  .card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    border-left: 5px solid #1e88ff;
+    padding-left: 14px;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 14px 0;
+    border-radius: 16px;
+    border: none;
+    background: #eef3ff;
+    font-size: 1rem;
+    color: #071a45;
+    font-weight: 500;
+    transition: 0.2s;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 70px;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: 2px solid #6ab0ff;
+    background: white;
+  }
+
+  button {
+    background: #1e88ff;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+    margin-top: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  button:hover {
+    background: #0c6bdb;
+    transform: translateY(-2px);
+  }
+
+  button:active {
+    transform: translateY(1px);
+  }
+
+  #mapa {
+    background: #1f3f7a;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 1rem;
+    border: 1px solid #2e5bbf;
+  }
+
+  .aviso-card {
+    background: #ffb74d;
+    color: #2c2c2c;
+    border-left: 8px solid #ff6d00;
+  }
+
+  .soma-card {
+    background: linear-gradient(135deg, #0e4b2e, #0a3a23);
+    border-left: 8px solid #4caf50;
+  }
+
+  .lista-agendamentos {
+    background: #0a2359;
+    border-radius: 20px;
+    padding: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  .agendamento-item {
+    background: #113e7c;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-left: 4px solid #1e88ff;
+  }
+
+  .btn-excluir {
+    background: #dc3545;
+    width: auto;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    margin-top: 0;
+  }
+
+  .empty-msg {
+    text-align: center;
+    padding: 20px;
+    opacity: 0.8;
+    font-style: italic;
+  }
+
+  .total-mes {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 15px 0;
+    padding: 15px;
+    background: #0a2359;
+    border-radius: 20px;
+    color: #4caf50;
+  }
+
+  .mes-selector {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+  }
+
+  .mes-selector select {
+    width: auto;
+    margin: 0;
+    background: #1f3f7a;
+    color: white;
+  }
+
+  .btn-pequeno {
+    width: auto;
+    padding: 8px 16px;
+    margin: 0;
+  }
+
+  .status-servico {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+
+  .status-pendente {
+    background: #ff9800;
+    color: #000;
+  }
+
+  .status-concluido {
+    background: #4caf50;
+    color: #fff;
+  }
+
+  @media (max-width: 650px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .agendamento-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+<h1>📅 Agenda do Oberdan</h1>
+<p>Gestão profissional de montagem de móveis | Controle financeiro mensal</p>
+</header>
+
+<div class="grid">
+  <div class="menu" id="btnNovoCliente">👤 + Novo Cliente</div>
+  <div class="menu" id="btnNovoAgendamento">📆 + Novo Agendamento</div>
+  <div class="menu" id="btnVerAgenda">🗓 Minha Agenda</div>
+  <div class="menu" id="btnRelatorios">📊 Relatórios Rápidos</div>
+</div>
+
+<!-- CADASTRO CLIENTE -->
+<div id="clienteCard" class="card">
+  <h2>👤 Cadastro de Cliente</h2>
+  <input type="text" id="cliNome" placeholder="Nome completo *" autocomplete="off">
+  <input type="tel" id="cliTelefone" placeholder="Telefone (com DDD)">
+  <input type="text" id="cliCep" placeholder="CEP">
+  <input type="text" id="cliEndereco" placeholder="Endereço (Rua, Av)">
+  <input type="text" id="cliNumero" placeholder="Número">
+  <textarea id="cliObs" placeholder="Observações (portão, andar, etc)"></textarea>
+  <button id="salvarClienteBtn">💾 Salvar Cliente</button>
+  <div id="msgCliente" style="margin-top: 10px; font-size: 0.8rem;"></div>
+</div>
+
+<!-- AGENDAMENTO CARD -->
+<div id="agendamentoCard" class="card" style="display: none;">
+  <h2>📅 Novo Agendamento</h2>
+  <label>📌 Selecione o Cliente:</label>
+  <select id="selectClienteAgendamento">
+    <option value="">-- Escolha um cliente primeiro --</option>
+  </select>
+  <label>📆 Data do serviço:</label>
+  <input type="date" id="agendaData">
+  <label>⏰ Horário:</label>
+  <input type="time" id="agendaHora">
+  <label>🔧 Tipo de Serviço:</label>
+  <select id="agendaTipoServico">
+    <option value="Montagem de Guarda-Roupa">Montagem de Guarda-Roupa</option>
+    <option value="Montagem de Cozinha">Montagem de Cozinha</option>
+    <option value="Montagem de Estante">Montagem de Estante</option>
+    <option value="Montagem de Cama">Montagem de Cama</option>
+    <option value="Montagem de Mesa">Montagem de Mesa</option>
+    <option value="Outros">Outros (especificar)</option>
+  </select>
+  <label>📝 Descrição do Serviço:</label>
+  <input type="text" id="agendaServico" placeholder="Detalhes adicionais do serviço">
+  <label>💰 Valor do Serviço (R$):</label>
+  <input type="number" id="agendaValor" placeholder="0,00" step="0.01">
+  <button id="salvarAgendamentoBtn">✅ Salvar Agendamento</button>
+  <div id="msgAgendamento" style="margin-top: 10px; font-size: 0.8rem;"></div>
+</div>
+
+<!-- AGENDA COMPLETA -->
+<div id="agendaListaCard" class="card" style="display: none;">
+  <h2>🗓️ Todos os Agendamentos</h2>
+  <div id="listaAgendamentosContainer" class="lista-agendamentos">
+    <div class="empty-msg">Carregando agendamentos...</div>
+  </div>
+  <button id="fecharAgendaBtn" style="background: #4a6fa5; margin-top: 12px;">Fechar Agenda</button>
+</div>
+
+<!-- RELATÓRIOS CARD -->
+<div id="relatorioCard" class="card" style="display: none;">
+  <h2>📊 Relatórios e Estatísticas</h2>
+  <div id="relatorioConteudo">
+    <p>📌 Total de clientes: <strong id="totalClientes">0</strong></p>
+    <p>📌 Total de agendamentos: <strong id="totalAgendamentos">0</strong></p>
+    <p>📌 Próximos 7 dias: <strong id="proximos7dias">0</strong> serviços</p>
+  </div>
+  <button id="fecharRelatorioBtn">Fechar</button>
+</div>
+
+<!-- SOMA TOTAL DO MÊS - NOVO CARD -->
+<div class="card soma-card">
+  <h2>💰 Soma Total do Mês</h2>
+  <div class="mes-selector">
+    <select id="mesSelecionado">
+      <option value="0">Janeiro</option>
+      <option value="1">Fevereiro</option>
+      <option value="2">Março</option>
+      <option value="3">Abril</option>
+      <option value="4">Maio</option>
+      <option value="5">Junho</option>
+      <option value="6">Julho</option>
+      <option value="7">Agosto</option>
+      <option value="8">Setembro</option>
+      <option value="9">Outubro</option>
+      <option value="10">Novembro</option>
+      <option value="11">Dezembro</option>
+    </select>
+    <select id="anoSelecionado">
+      <option value="2024">2024</option>
+      <option value="2025" selected>2025</option>
+      <option value="2026">2026</option>
+    </select>
+    <button id="atualizarSomaBtn" class="btn-pequeno">Atualizar</button>
+  </div>
+  <div id="totalMesValor" class="total-mes">R$ 0,00</div>
+  <div id="quantidadeServicosMes" style="text-align: center; margin-top: -10px; margin-bottom: 10px;"></div>
+  <button id="solicitarNotificacaoBtn" style="background: #ff9800; margin-top: 5px;">🔔 Ativar Notificações no Celular</button>
+</div>
+
+<!-- MAPA -->
+<div class="card">
+  <h2>🗺️ Mapa do Cliente Selecionado</h2>
+  <div id="mapa">
+    <span>📍 Nenhum cliente selecionado</span>
+    <button id="verMapaClienteAtivo" style="width: auto; padding: 8px 16px; background: #42a5f5;">🗺️ Ver no Google Maps</button>
+  </div>
+  <p style="font-size: 0.75rem; margin-top: 8px;">💡 Dica: Após cadastrar cliente, selecione nos agendamentos para ver o endereço</p>
+</div>
+
+<!-- Área de AVISOS de datas -->
+<div id="avisosCard" class="card aviso-card">
+  <h2>🔔 Avisos & Datas Importantes</h2>
+  <div id="alertasContainer">
+    <span>✅ Nenhum aviso pendente. Agende serviços para ver alertas!</span>
+  </div>
+</div>
+
+<script>
+// BANCO DE DADOS LOCAL
+let clientes = [];
+let agendamentos = [];
+
+// Função para registrar notificação (compatível com celular)
+function enviarNotificacao(titulo, mensagem) {
+  if ("Notification" in window) {
+    if (Notification.permission === "granted") {
+      navigator.serviceWorker?.ready.then(reg => {
+        reg.showNotification(titulo, { body: mensagem, icon: 'https://cdn-icons-png.flaticon.com/512/1995/1995572.png', vibrate: [200, 100, 200] });
+      }).catch(() => {
+        new Notification(titulo, { body: mensagem, icon: 'https://cdn-icons-png.flaticon.com/512/1995/1995572.png' });
+      });
+    } else if (Notification.permission !== "denied") {
+      Notification.requestPermission().then(perm => {
+        if (perm === "granted") {
+          new Notification(titulo, { body: mensagem });
+        }
+      });
+    }
+  }
+}
+
+// Carregar dados
+function carregarDados() {
+  const storedClientes = localStorage.getItem('oberdan_clientes');
+  const storedAgendamentos = localStorage.getItem('oberdan_agendamentos');
+  if(storedClientes) clientes = JSON.parse(storedClientes);
+  else clientes = [];
+  if(storedAgendamentos) agendamentos = JSON.parse(storedAgendamentos);
+  else agendamentos = [];
+}
+
+function salvarClientes() {
+  localStorage.setItem('oberdan_clientes', JSON.stringify(clientes));
+}
+
+function salvarAgendamentos() {
+  localStorage.setItem('oberdan_agendamentos', JSON.stringify(agendamentos));
+  gerarAvisosDatas();
+  atualizarRelatoriosDinamicamente();
+  atualizarSomaMensal();
+  verificarNotificacoesAposSalvar();
+}
+
+function atualizarSelectClientes() {
+  const select = document.getElementById('selectClienteAgendamento');
+  if(!select) return;
+  select.innerHTML = '<option value="">-- Escolha um cliente --</option>';
+  clientes.forEach(cli => {
+    const option = document.createElement('option');
+    option.value = cli.id;
+    option.textContent = `${cli.nome} - ${cli.telefone || 'Sem telefone'}`;
+    select.appendChild(option);
+  });
+}
+
+// Verificar notificações para serviços de hoje/amanhã
+function verificarNotificacoesAposSalvar() {
+  const hoje = new Date().toISOString().slice(0,10);
+  const amanha = new Date(Date.now() + 86400000).toISOString().slice(0,10);
+  agendamentos.forEach(ag => {
+    if(ag.data === hoje) {
+      enviarNotificacao('🔔 Serviço Hoje!', `Você tem um serviço hoje: ${ag.tipoServico || ag.servico}`);
+    } else if(ag.data === amanha) {
+      enviarNotificacao('📅 Lembrete Amanhã', `Amanhã: ${ag.tipoServico || ag.servico}`);
+    }
+  });
+}
+
+// Salvar cliente
+document.getElementById('salvarClienteBtn').addEventListener('click', () => {
+  const nome = document.getElementById('cliNome').value.trim();
+  if(!nome) { exibirMsg('msgCliente', '❌ Nome é obrigatório!', 'red'); return; }
+  const telefone = document.getElementById('cliTelefone').value.trim();
+  const cep = document.getElementById('cliCep').value.trim();
+  const endereco = document.getElementById('cliEndereco').value.trim();
+  const numero = document.getElementById('cliNumero').value.trim();
+  const obs = document.getElementById('cliObs').value.trim();
+  const novoId = Date.now().toString();
+  const novoCliente = {
+    id: novoId,
+    nome: nome,
+    telefone: telefone,
+    cep: cep,
+    endereco: endereco,
+    numero: numero,
+    obs: obs
+  };
+  clientes.push(novoCliente);
+  salvarClientes();
+  atualizarSelectClientes();
+  exibirMsg('msgCliente', `✅ Cliente ${nome} cadastrado com sucesso!`, '#8bc34a');
+  document.getElementById('cliNome').value = '';
+  document.getElementById('cliTelefone').value = '';
+  document.getElementById('cliCep').value = '';
+  document.getElementById('cliEndereco').value = '';
+  document.getElementById('cliNumero').value = '';
+  document.getElementById('cliObs').value = '';
+  setTimeout(() => { document.getElementById('msgCliente').innerHTML = ''; }, 3000);
+  atualizarRelatoriosDinamicamente();
+});
+
+// Salvar agendamento
+document.getElementById('salvarAgendamentoBtn').addEventListener('click', () => {
+  const clienteId = document.getElementById('selectClienteAgendamento').value;
+  if(!clienteId) { exibirMsg('msgAgendamento', '⚠️ Selecione um cliente primeiro!', '#ffaa00'); return; }
+  const data = document.getElementById('agendaData').value;
+  const hora = document.getElementById('agendaHora').value;
+  const tipoServico = document.getElementById('agendaTipoServico').value;
+  const servicoExtra = document.getElementById('agendaServico').value.trim();
+  const servicoCompleto = servicoExtra ? `${tipoServico} - ${servicoExtra}` : tipoServico;
+  const valorRaw = document.getElementById('agendaValor').value;
+  if(!data) { exibirMsg('msgAgendamento', '📅 Selecione a data do serviço!', '#ffaa00'); return; }
+  const valorNumerico = parseFloat(valorRaw);
+  const valorFinal = isNaN(valorNumerico) ? 0 : valorNumerico;
+  const novoAgendamento = {
+    id: Date.now().toString() + Math.random(),
+    clienteId: clienteId,
+    data: data,
+    hora: hora,
+    tipoServico: tipoServico,
+    servico: servicoCompleto,
+    valor: valorFinal,
+    status: 'pendente'
+  };
+  agendamentos.push(novoAgendamento);
+  salvarAgendamentos();
+  exibirMsg('msgAgendamento', '✅ Agendamento salvo com sucesso! Notificações ativadas.', '#8bc34a');
+  document.getElementById('agendaData').value = '';
+  document.getElementById('agendaHora').value = '';
+  document.getElementById('agendaServico').value = '';
+  document.getElementById('agendaValor').value = '';
+  setTimeout(() => { document.getElementById('msgAgendamento').innerHTML = ''; }, 2500);
+  atualizarSelectClientes();
+  
+  // Notificar imediatamente se for hoje
+  const hoje = new Date().toISOString().slice(0,10);
+  if(data === hoje) {
+    enviarNotificacao('🔔 Novo Serviço Hoje!', `${servicoCompleto} - R$ ${valorFinal.toFixed(2)}`);
+  }
+});
+
+// Gerar avisos de datas
+function gerarAvisosDatas() {
+  const container = document.getElementById('alertasContainer');
+  if(!container) return;
+  const hoje = new Date();
+  hoje.setHours(0,0,0,0);
+  const dataLimite = new Date(hoje);
+  dataLimite.setDate(hoje.getDate() + 3);
+  
+  const agendamentosProximos = agendamentos.filter(ag => {
+    const dataAg = new Date(ag.data);
+    dataAg.setHours(0,0,0,0);
+    return dataAg >= hoje && dataAg <= dataLimite;
+  }).sort((a,b)=> new Date(a.data) - new Date(b.data));
+  
+  if(agendamentosProximos.length === 0) {
+    container.innerHTML = '<span>✅ Nenhum serviço nos próximos 3 dias. Aproveite para organizar! 📅</span>';
+    return;
+  }
+  let html = '<ul style="margin: 0; padding-left: 20px;">';
+  agendamentosProximos.forEach(ag => {
+    const cliente = clientes.find(c => c.id === ag.clienteId);
+    const nomeCliente = cliente ? cliente.nome : 'Cliente desconhecido';
+    const dataFormatada = new Date(ag.data).toLocaleDateString('pt-BR');
+    let classeDestaque = '';
+    if(ag.data === hoje.toISOString().slice(0,10)) classeDestaque = '🔴 HOJE! ';
+    html += `<li><strong>${classeDestaque}${dataFormatada}</strong> - ${nomeCliente} - ${ag.servico} - R$ ${ag.valor.toFixed(2).replace('.',',')}</li>`;
+  });
+  html += '</ul>';
+  container.innerHTML = html;
+}
+
+function exibirMsg(elementId, texto, cor) {
+  const el = document.getElementById(elementId);
+  if(el) {
+    el.innerHTML = `<span style="color:${cor};">${texto}</span>`;
+    setTimeout(() => { if(el) el.innerHTML = ''; }, 4000);
+  }
+}
+
+// Agenda completa
+function renderizarAgendaCompleta() {
+  const container = document.getElementById('listaAgendamentosContainer');
+  if(!container) return;
+  if(agendamentos.length === 0) {
+    container.innerHTML = '<div class="empty-msg">📭 Nenhum agendamento encontrado. Crie um novo!</div>';
+    return;
+  }
+  const sorted = [...agendamentos].sort((a,b)=> new Date(a.data) - new Date(b.data));
+  let html = '';
+  sorted.forEach(ag => {
+    const cliente = clientes.find(c => c.id === ag.clienteId);
+    const nomeCli = cliente ? cliente.nome : 'Cliente removido';
+    const dataBR = new Date(ag.data).toLocaleDateString('pt-BR');
+    html += `
+      <div class="agendamento-item" data-id="${ag.id}">
+        <div><strong>📅 ${dataBR}</strong> ${ag.hora ? `às ${ag.hora}` : ''}<br>
+        🧑 ${nomeCli}<br>🔧 ${ag.servico}<br>💰 R$ ${ag.valor.toFixed(2).replace('.',',')}</div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn-excluir" data-id="${ag.id}" style="background:#b33;">🗑️ Excluir</button>
+        </div>
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+  
+  document.querySelectorAll('.btn-excluir').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const id = btn.getAttribute('data-id');
+      if(confirm('Excluir este agendamento?')) {
+        agendamentos = agendamentos.filter(ag => ag.id !== id);
+        salvarAgendamentos();
+        renderizarAgendaCompleta();
+        gerarAvisosDatas();
+        atualizarRelatoriosDinamicamente();
+        atualizarSomaMensal();
+      }
+    });
+  });
+}
+
+// Atualizar relatórios
+function atualizarRelatoriosDinamicamente() {
+  const totalCli = clientes.length;
+  const totalAge = agendamentos.length;
+  const hoje = new Date();
+  const prox7 = new Date();
+  prox7.setDate(hoje.getDate() + 7);
+  const agendamentosProximos7 = agendamentos.filter(ag => {
+    const dataAg = new Date(ag.data);
+    return dataAg >= hoje && dataAg <= prox7;
+  });
+  document.getElementById('totalClientes').innerText = totalCli;
+  document.getElementById('totalAgendamentos').innerText = totalAge;
+  document.getElementById('proximos7dias').innerText = agendamentosProximos7.length;
+}
+
+// Soma total do mês selecionado
+function atualizarSomaMensal() {
+  const mes = parseInt(document.getElementById('mesSelecionado').value);
+  const ano = parseInt(document.getElementById('anoSelecionado').value);
+  
+  let soma = 0;
+  let quantidade = 0;
+  
+  agendamentos.forEach(ag => {
+    const dataAg = new Date(ag.data);
+    if(dataAg.getMonth() === mes && dataAg.getFullYear() === ano) {
+      soma += ag.valor || 0;
+      quantidade++;
+    }
+  });
+  
+  document.getElementById('totalMesValor').innerHTML = `R$ ${soma.toFixed(2).replace('.',',')}`;
+  document.getElementById('quantidadeServicosMes').innerHTML = `📊 ${quantidade} serviço(s) realizado(s) neste mês`;
+  
+  // Se houver serviços no mês atual e notificação permitida, avisa
+  const mesAtual = new Date().getMonth();
+  const anoAtual = new Date().getFullYear();
+  if(mes === mesAtual && ano === anoAtual && quantidade > 0 && Notification.permission === 'granted') {
+    // não enviar notificação automática a cada atualização, apenas silencioso
+  }
+}
+
+// Mapa e cliente ativo
+let clienteAtivoMapa = null;
+document.getElementById('selectClienteAgendamento').addEventListener('change', (e) => {
+  const clienteId = e.target.value;
+  if(clienteId) {
+    clienteAtivoMapa = clientes.find(c => c.id === clienteId);
+    atualizarMapaCliente();
+  } else {
+    clienteAtivoMapa = null;
+    document.getElementById('mapa').innerHTML = `<span>📍 Nenhum cliente selecionado</span><button id="verMapaClienteAtivo" style="width: auto; padding: 8px 16px; background: #42a5f5;">🗺️ Ver no Google Maps</button>`;
+    const btnMapa = document.getElementById('verMapaClienteAtivo');
+    if(btnMapa) btnMapa.onclick = () => alert('Selecione um cliente no campo de agendamento primeiro.');
+  }
+});
+
+function atualizarMapaCliente() {
+  const mapaDiv = document.getElementById('mapa');
+  if(!clienteAtivoMapa) {
+    mapaDiv.innerHTML = `<span>📍 Cliente não selecionado</span><button id="verMapaClienteAtivo" style="width: auto; padding: 8px 16px; background: #42a5f5;">🗺️ Ver no Google Maps</button>`;
+    return;
+  }
+  const endCompleto = `${clienteAtivoMapa.endereco || ''}, ${clienteAtivoMapa.numero || ''} ${clienteAtivoMapa.cep ? clienteAtivoMapa.cep : ''}`.trim();
+  if(!endCompleto) {
+    mapaDiv.innerHTML = `<span>⚠️ Cliente ${clienteAtivoMapa.nome} sem endereço completo.</span><button id="verMapaClienteAtivo" style="width: auto;">🔍 Tentar Maps</button>`;
+  } else {
+    mapaDiv.innerHTML = `<span>📍 ${clienteAtivoMapa.nome}<br>${endCompleto}</span><button id="verMapaClienteAtivo" style="width: auto; margin-top:8px;">🗺️ Abrir Google Maps</button>`;
+  }
+  const btnMap = document.getElementById('verMapaClienteAtivo');
+  if(btnMap) {
+    btnMap.onclick = () => {
+      const enderecoFull = `${clienteAtivoMapa.endereco || ''}, ${clienteAtivoMapa.numero || ''} - ${clienteAtivoMapa.cep || ''}`;
+      if(enderecoFull.trim() !== '') {
+        window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(enderecoFull)}`, '_blank');
+      } else {
+        alert('Endereço incompleto do cliente. Cadastre o endereço.');
+      }
+    };
+  }
+}
+
+// Controle de abas
+function mostrarCard(cardId) {
+  const cards = ['clienteCard', 'agendamentoCard', 'agendaListaCard', 'relatorioCard'];
+  cards.forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.style.display = (id === cardId) ? 'block' : 'none';
+  });
+  if(cardId === 'agendaListaCard') renderizarAgendaCompleta();
+  if(cardId === 'relatorioCard') atualizarRelatoriosDinamicamente();
+}
+
+// Ativar notificações no celular
+document.getElementById('solicitarNotificacaoBtn').addEventListener('click', () => {
+  if ("Notification" in window) {
+    Notification.requestPermission().then(permissao => {
+      if (permissao === "granted") {
+        enviarNotificacao('✅ Notificações Ativadas!', 'Você receberá alertas de serviços hoje e amanhã.');
+        exibirMsg('msgAgendamento', '🔔 Notificações ativadas com sucesso!', '#4caf50');
+      } else {
+        alert('Por favor, permita as notificações nas configurações do seu navegador/celular para receber alertas.');
+      }
+    });
+  } else {
+    alert('Seu navegador não suporta notificações.');
+  }
+});
+
+// Event listeners dos menus
+document.getElementById('btnNovoCliente').addEventListener('click', () => mostrarCard('clienteCard'));
+document.getElementById('btnNovoAgendamento').addEventListener('click', () => mostrarCard('agendamentoCard'));
+document.getElementById('btnVerAgenda').addEventListener('click', () => mostrarCard('agendaListaCard'));
+document.getElementById('btnRelatorios').addEventListener('click', () => mostrarCard('relatorioCard'));
+document.getElementById('fecharAgendaBtn').addEventListener('click', () => mostrarCard('clienteCard'));
+document.getElementById('fecharRelatorioBtn').addEventListener('click', () => mostrarCard('clienteCard'));
+document.getElementById('atualizarSomaBtn').addEventListener('click', () => atualizarSomaMensal());
+
+// Inicialização
+carregarDados();
+atualizarSelectClientes();
+gerarAvisosDatas();
+atualizarRelatoriosDinamicamente();
+atualizarSomaMensal();
+
+// Verificar permissão de notificação ao carregar
+if ("Notification" in window && Notification.permission !== "granted" && Notification.permission !== "denied") {
+  setTimeout(() => {
+    if(confirm('🔔 Deseja ativar notificações para receber alertas de serviços hoje/amanhã?')) {
+      Notification.requestPermission();
+    }
+  }, 1000);
+}
+
+// Verificar serviços de hoje ao carregar
+setTimeout(() => {
+  const hoje = new Date().toISOString().slice(0,10);
+  const hojeAg = agendamentos.filter(ag => ag.data === hoje);
+  if(hojeAg.length > 0 && Notification.permission === 'granted') {
+    enviarNotificacao('📢 Lembrete Oberdan', `Você tem ${hojeAg.length} serviço(s) hoje!`);
+  }
+  gerarAvisosDatas();
+}, 500);
+</script>
+</body>
+</html>
